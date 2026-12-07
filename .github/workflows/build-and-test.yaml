@@ -44,7 +44,7 @@ jobs:
           sudo apt install -y libomp-dev
 
       - name: Install the project
-        run: uv sync --locked --all-extras --dev
+        run: uv sync --locked --all-extras --dev --no-extra gpu
 
       - name: Run tests
         run: uv run python -m unittest
