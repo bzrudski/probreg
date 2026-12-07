@@ -49,8 +49,13 @@ jobs:
           sudo apt update
           sudo apt install -y libgl1-mesa-dev libglu1-mesa-dev
 
-      - name: Install the project
+      - name: Install the project (Linux)
+        if: ${{ matrix.os == env.LINUX_OS_NAME }}
         run: uv sync --locked --all-extras --dev --no-extra gpu
+
+      - name: Install the project (Windows)
+        if: ${{ matrix.os == env.WINDOWS_OS_NAME }}
+        run: uv sync --locked --dev --no-extra gpu --no-extra experimental
 
       - name: Run tests
         run: uv run python -m unittest
