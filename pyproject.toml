@@ -4,7 +4,7 @@ version = "0.3.8"
 readme = "README.md"
 description = "Probablistic point cloud resitration algorithms"
 authors = [{ name = "nekanat", email = "nekanat.stock@gmail.com" }]
-requires-python = ">=3.9,<4.0"
+requires-python = ">=3.12,<4.0"
 license = "MIT"
 dependencies = [
     "pybind11>=2.6.2,<3",

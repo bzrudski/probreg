@@ -6,6 +6,8 @@ from setuptools.command.build_ext import build_ext
 import sys
 import setuptools
 
+from setuptools.errors import CompileError
+
 exec(open('probreg/version.py').read())
 
 
@@ -13,13 +15,13 @@ def _check_for_openmp():
     """Check  whether the default compiler supports OpenMP.
     This routine is adapted from pynbody // yt.
     """
-    import distutils.sysconfig
+    import sysconfig
     import tempfile
     import shutil
 
     tmpdir = tempfile.mkdtemp(prefix='probreg')
     compiler = os.environ.get(
-      'CC', distutils.sysconfig.get_config_var('CC'))
+      'CC', sysconfig.get_config_var('CC'))
     if compiler is None:
         return False
     compiler = compiler.split()[0]
@@ -204,7 +206,7 @@ def has_flag(compiler, flagname):
         f.write('int main (int argc, char **argv) { return 0; }')
         try:
             compiler.compile([f.name], extra_postargs=[flagname])
-        except setuptools.distutils.errors.CompileError:
+        except CompileError:
             return False
     return True
 
