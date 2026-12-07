@@ -24,9 +24,9 @@ gpu = ["cupy>=12.0.0,<13"]
 
 [dependency-groups]
 dev = [
-    "Sphinx>=3.4.3,<4",
+    "sphinx>=4",
     "flake8>=3.8.4,<4",
-    "sphinx-rtd-theme>=0.5.1,<0.6",
+    "sphinx-rtd-theme>=1.0.0",
     "twine>=3.3.0,<4",
     "setuptools>=52.0.0,<53",
     "isort>=5.9.3,<6",
