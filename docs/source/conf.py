@@ -103,14 +103,14 @@ html_static_path = ['_static']
 # default: ``['localtoc.html', 'relations.html', 'sourcelink.html',
 # 'searchbox.html']``.
 #
-html_sidebars = {
-    '**': [
-        'relations.html',  # needs 'show_related': True theme option to display
-        'about.html',
-        'navigation.html',
-        'searchbox.html',
-    ]
-}
+# html_sidebars = {
+#     '**': [
+#         'relations.html',  # needs 'show_related': True theme option to display
+#         # 'about.html',
+#         # 'navigation.html',
+#         # 'searchbox.html',
+#     ]
+# }
 
 
 # -- Options for HTMLHelp output ---------------------------------------------
