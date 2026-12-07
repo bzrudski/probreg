@@ -43,6 +43,12 @@ jobs:
           sudo apt update
           sudo apt install -y libomp-dev
 
+      - name: Install OpenGL dependencies
+        if: ${{ matrix.os == env.LINUX_OS_NAME }}
+        run: |
+          sudo apt update
+          sudo apt install -y libgl1-mesa-dev libglu1-mesa-dev
+
       - name: Install the project
         run: uv sync --locked --all-extras --dev --no-extra gpu
 
