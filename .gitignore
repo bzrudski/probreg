@@ -6,7 +6,6 @@ build/*
 dist/*
 tmp/*
 .vscode/*
-*.lock
 docs/build/html
 probreg_*
 work
