@@ -38,3 +38,7 @@ dev = [
 requires = ["poetry-core>=1.0.0", "setuptools", "pybind11"]
 build-backend = "setuptools.build_meta"
 
+[tool.uv]
+override-dependencies = [
+    "cupy; sys_platform != 'darwin'",
+]
